@@ -1,8 +1,7 @@
 # modules/darwin/apps.nix
 #
 # Reusable GUI app bundles for macOS hosts.
-# Hosts opt into high-level suites instead of duplicating long cask lists in
-# every host file.
+# Hosts opt into focused suites instead of one mixed cask list.
 {
   config,
   lib,
@@ -20,8 +19,11 @@
 in {
   options = {
     my.darwin.suites = {
-      essentials = mkEnableOption "shared desktop essentials (browser, terminal, fonts, utilities)";
-      development = mkEnableOption "GUI development tools (window manager, editors, containers)";
+      browser = mkEnableOption "web browser";
+      utilities = mkEnableOption "desktop utilities (archives, screenshots, cleanup, symbols)";
+      fonts = mkEnableOption "SF Pro and SF Mono";
+      ai = mkEnableOption "desktop AI apps";
+      development = mkEnableOption "GUI development tools (editors and containers)";
       productivity = mkEnableOption "writing and knowledge-work apps";
       communication = mkEnableOption "chat and meeting apps";
       office = mkEnableOption "Microsoft Office desktop apps";
@@ -48,15 +50,21 @@ in {
   config.my.darwin.appBundles = {
     casks = lib.unique (
       lib.flatten [
-        (lib.optionals suiteCfg.essentials [
-          "keka"
+        (lib.optionals suiteCfg.browser [
           "google-chrome"
+        ])
+        (lib.optionals suiteCfg.utilities [
+          "keka"
           "cleanshot"
-          "qiuchen-appstore"
           "app-cleaner"
           "sf-symbols"
+          "qiuchen-appstore"
+        ])
+        (lib.optionals suiteCfg.fonts [
           "font-sf-pro"
           "font-sf-mono"
+        ])
+        (lib.optionals suiteCfg.ai [
           "chatgpt"
           "claude"
           "antigravity"

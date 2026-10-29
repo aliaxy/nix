@@ -9,7 +9,10 @@
   my = {
     darwin = {
       suites = {
-        essentials = true;
+        browser = true;
+        utilities = true;
+        fonts = true;
+        ai = true;
         development = true;
         productivity = true;
         communication = true; # qq + wechat
