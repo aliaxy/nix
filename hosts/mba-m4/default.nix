@@ -33,7 +33,7 @@
         "/Applications/Sublime Text.app"
         "/Applications/Zed.app"
         "/Applications/Orbstack.app"
-        "/Applications/App Cleaner 9.app"
+        "/Applications/App Cleaner 10.app"
       ];
 
       homebrew = {

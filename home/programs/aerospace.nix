@@ -129,7 +129,7 @@ _: {
         ];
         alt-u = [
           "workspace U"
-          "exec-and-forget open -a 'App Cleaner 9'"
+          "exec-and-forget open -a 'App Cleaner 10'"
         ];
         alt-i = [
           "workspace I"
