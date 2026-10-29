@@ -13,6 +13,7 @@
         utilities = true;
         fonts = true;
         ai = true;
+        network = true;
         development = true;
         productivity = true;
         communication = true; # qq + wechat

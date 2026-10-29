@@ -23,6 +23,7 @@ in {
       utilities = mkEnableOption "desktop utilities (archives, screenshots, cleanup, symbols)";
       fonts = mkEnableOption "SF Pro and SF Mono";
       ai = mkEnableOption "desktop AI apps";
+      network = mkEnableOption "proxy and network tools";
       development = mkEnableOption "GUI development tools (editors and containers)";
       productivity = mkEnableOption "writing and knowledge-work apps";
       communication = mkEnableOption "chat and meeting apps";
@@ -68,6 +69,10 @@ in {
           "chatgpt"
           "claude"
           "antigravity"
+          "grok-bot"
+        ])
+        (lib.optionals suiteCfg.network [
+          "qiuchen-netproxy"
         ])
         (lib.optionals suiteCfg.development [
           "sublime-text"
