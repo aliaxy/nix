@@ -67,9 +67,10 @@ and switching the current Darwin host. Additional shortcuts include `nfu`
 
 ## 🛠️ Architecture Highlights
 
-- **Opt-in App Suites**: macOS GUI apps are grouped into suites (`essentials`,
-  `development`, `productivity`, `communication`, `office`, `iWork`). Each host
-  opts in by setting `my.darwin.suites.<name> = true`.
+- **Opt-in App Suites**: macOS GUI apps are grouped into suites (`browser`,
+  `utilities`, `fonts`, `ai`, `network`, `development`, `productivity`,
+  `communication`, `office`, `iWork`). Each host opts in by setting
+  `my.darwin.suites.<name> = true`.
 - **Profiles + split program files**: Enabling `my.home.profiles.base` always
   includes nvim, fish, starship, yazi, and ghostty. Configs are split under
   `home/programs/` because they are long, not because they are optional.
