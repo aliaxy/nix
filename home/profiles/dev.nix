@@ -26,6 +26,11 @@
         user = "git";
         identityFile = "~/.ssh/id_ed25519_github";
       };
+      "ax3000t" = {
+        hostname = "192.168.1.1";
+        user = "root";
+        identityFile = "~/.ssh/id_ed25519_ax3000t";
+      };
     };
   };
 
