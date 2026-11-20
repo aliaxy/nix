@@ -26,25 +26,35 @@
         "/System/Applications/iPhone Mirroring.app"
         "/Users/${username}/Applications/Home Manager Apps/Ghostty.app"
         "/Applications/Google Chrome.app"
-        "/Applications/Codex.app"
+        "/Applications/ChatGPT.app"
         "/Applications/Claude.app"
         "/Applications/Antigravity.app"
         "/Applications/Sublime Text.app"
         "/Applications/Zed.app"
         "/Applications/Orbstack.app"
-        "/Applications/App Cleaner 9.app"
+        "/Applications/App Cleaner 10.app"
       ];
 
       dock.autohide = false;
 
       homebrew = {
         enableRosetta = true;
+
         extraBrews = [
-          "xcodes"
         ];
+
         extraCasks = [
-          "steam"
+          "betterdisplay"
+          "wunderlandmedia/tap/hotkeyclash"
+          "keyclu"
+          "obsidian"
+          "codexbar"
+          "iina"
         ];
+
+        extraMasApps = {
+          "Xcode" = 497799835;
+        };
       };
     };
 
