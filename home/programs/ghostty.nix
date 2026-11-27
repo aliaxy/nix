@@ -9,7 +9,10 @@
       language = "en";
 
       # ── Font ────────────────────────────────────────────────────────────────
-      font-family = "JetBrainsMono Nerd Font";
+      font-family = [
+        "JetBrainsMono Nerd Font"
+        "PingFang SC"
+      ];
       font-style = "default";
       font-synthetic-style = false; # disable faux bold/italic
       font-feature = "liga"; # enable ligatures
