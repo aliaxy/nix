@@ -51,6 +51,8 @@
 
       unfocused-split-opacity = 0.9;
 
+      term = "xterm-256color";
+
       keybind = [
         "ctrl+alt+h=goto_split:left"
         "ctrl+alt+j=goto_split:bottom"
