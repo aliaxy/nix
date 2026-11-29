@@ -8,4 +8,6 @@
   # Register fish so nix-darwin adds it to /etc/shells.
   programs.fish.enable = true;
   environment.shells = [pkgs.fish];
+
+  services.tailscale.enable = true;
 }
