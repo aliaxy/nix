@@ -86,6 +86,11 @@
     };
   };
 
+  programs.devenv = {
+    enable = true;
+    enableFishIntegration = true;
+  };
+
   programs.codex.enable = true;
   programs.claude-code.enable = true;
   programs.antigravity-cli.enable = true;
