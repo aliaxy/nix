@@ -32,6 +32,11 @@
         user = "root";
         identityFile = "~/.ssh/id_ed25519_ax3000t";
       };
+      "vps" = {
+        hostname = "35.212.171.163";
+        user = "aliaxyleo";
+        identityFile = "~/.ssh/id_rsa_gcp";
+      };
     };
   };
 
