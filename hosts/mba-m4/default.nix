@@ -44,7 +44,6 @@
         enableRosetta = true; # Apple Silicon: install the Intel prefix for Rosetta 2
 
         extraBrews = [
-          "ccusage"
           "xcode-build-server"
         ];
 
