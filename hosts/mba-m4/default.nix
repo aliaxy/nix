@@ -54,6 +54,7 @@
           "tencent-meeting"
           "wechatwork"
           "sonatelle/tap/rondo"
+          "bambu-studio"
           {
             name = "microsoft-word";
             greedy = false;
