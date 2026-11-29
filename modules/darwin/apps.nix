@@ -70,6 +70,7 @@ in {
           "claude"
           "antigravity"
           "grok-bot"
+          "codexbar"
         ])
         (lib.optionals suiteCfg.network [
           "qiuchen-netproxy"
@@ -82,6 +83,7 @@ in {
         (lib.optionals suiteCfg.productivity [
           "notion"
           "typora"
+          "obsidian"
         ])
         (lib.optionals suiteCfg.communication [
           "qq"

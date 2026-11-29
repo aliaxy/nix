@@ -53,8 +53,6 @@
           "feishu"
           "tencent-meeting"
           "wechatwork"
-          "obsidian"
-          "codexbar"
           "sonatelle/tap/rondo"
           {
             name = "microsoft-word";

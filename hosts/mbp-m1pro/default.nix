@@ -47,8 +47,6 @@
           "betterdisplay"
           "wunderlandmedia/tap/hotkeyclash"
           "keyclu"
-          "obsidian"
-          "codexbar"
           "iina"
         ];
 
