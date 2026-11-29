@@ -31,7 +31,7 @@
 
   # suite casks are plain strings; extraCasks may be strings or attrsets.
   # extraCasks override suite casks with the same name via //.
-  # excludeCasks / excludeMasApps run after that merge so extras can be dropped too.
+  # excludeBrews / excludeCasks / excludeMasApps run after that merge so extras can be dropped too.
   caskName = c:
     if builtins.isAttrs c
     then c.name
@@ -51,6 +51,9 @@
     })
     cfg.extraCasks
   );
+  mergedBrews = builtins.filter (b: !(builtins.elem b cfg.excludeBrews)) (
+    lib.unique (suiteApps.brews ++ cfg.extraBrews)
+  );
   mergedCasks = builtins.filter (c: !(builtins.elem (caskName c) cfg.excludeCasks)) (
     builtins.attrValues (suiteCaskAttrs // extraCaskAttrs)
   );
@@ -66,6 +69,12 @@ in {
       type = types.listOf types.str;
       default = [];
       description = "Additional Homebrew formulae to install on this host.";
+    };
+
+    excludeBrews = mkOption {
+      type = types.listOf types.str;
+      default = [];
+      description = "Homebrew formulae to drop on this host, from suites or extraBrews.";
     };
 
     extraCasks = mkOption {
@@ -137,7 +146,7 @@ in {
         }
       ];
 
-      brews = cfg.extraBrews;
+      brews = mergedBrews;
 
       casks = mergedCasks;
 

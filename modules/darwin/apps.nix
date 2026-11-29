@@ -32,6 +32,13 @@ in {
     };
 
     my.darwin.appBundles = {
+      brews = mkOption {
+        type = types.listOf types.str;
+        internal = true;
+        default = [];
+        description = "Resolved Homebrew formulae enabled by the selected Darwin suites.";
+      };
+
       casks = mkOption {
         type = types.listOf types.str;
         internal = true;
@@ -49,6 +56,14 @@ in {
   };
 
   config.my.darwin.appBundles = {
+    brews = lib.unique (
+      lib.flatten [
+        (lib.optionals suiteCfg.ai [
+          "ccusage"
+        ])
+      ]
+    );
+
     casks = lib.unique (
       lib.flatten [
         (lib.optionals suiteCfg.browser [

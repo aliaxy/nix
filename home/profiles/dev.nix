@@ -11,7 +11,6 @@
     nixd
     alejandra
     grok-build
-    ccusage
   ];
 
   home.sessionPath = [
