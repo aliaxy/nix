@@ -48,6 +48,8 @@
           "wunderlandmedia/tap/hotkeyclash"
           "keyclu"
           "iina"
+          "bambu-studio"
+          "blender"
         ];
 
         extraMasApps = {
