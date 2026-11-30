@@ -1,37 +1,40 @@
 # Nix System Configuration
 
-A modular, flake-based Nix configuration for managing macOS via `nix-darwin`,
-Home Manager, and `nix-homebrew`. It separates system-level host configuration
-from user-level application setup.
+A modular, Dendritic (`flake-parts` + `import-tree` + `treefmt-nix`) Nix
+configuration for managing macOS via `nix-darwin`, Home Manager,
+`nix-homebrew`, and Catppuccin, with cross-platform Home Manager modules ready
+for Linux / WSL hosts.
 
 ## 📂 Repository Structure
 
-The configuration is organized into a clean, layered architecture to maximize
-reusability across different machines and operating systems:
+Every `.nix` file under `modules/` (unless prefixed with `_`) is automatically
+imported as a `flake-parts` module via `vic/import-tree`:
 
-- **`flake.nix`**: The main entry point. It defines inputs and exports Darwin
-  host configurations.
-- **`lib/`**: Contains the custom `mkDarwinSystem` helper used to assemble host
-  configurations.
-- **`hosts/`**: Machine-specific configurations. Each folder represents one host.
-  - `mba-m4/`: MacBook Air (M4)
-  - `mbp-m1pro/`: MacBook Pro (M1 Pro)
-- **`modules/`**: System-level configurations (root/admin level).
-  - `common/`: Cross-platform OS settings (Nix flakes, Home Manager profile,
-    and program wiring).
-  - `darwin/`: macOS-specific settings (Homebrew, app suites, Dock, Finder,
-    shell activation, system defaults).
-- **`home/`**: User-level configurations managed entirely by Home Manager.
-  - `default.nix`: The entry point for Home Manager.
-  - `profiles/`: Bundled environments that can be enabled per host.
-    - `base.nix`: Core CLI utilities (eza, bat, zoxide, fastfetch).
-    - `dev.nix`: Development environment (Git, GitHub CLI, SSH, direnv, Nix
-      language servers, and AI tools).
-    - `mirrors.nix`: Language and package-manager mirror settings.
-  - `programs/`: Complex, single-app configurations (nvim, fish, starship,
-    yazi, ghostty, aerospace, zed).
-- `catppuccin.nix`: Centralized theme settings shared across supported Home
-  Manager programs.
+- **`flake.nix`**: Inputs and single `import-tree ./modules` entrypoint.
+- **`modules/flake/`**: Flake-parts wiring (`parts.nix`), host/Home Manager
+  constructors (`hosts.nix`), automated host & cross-platform evaluation checks
+  (`checks.nix`), and `treefmt-nix` formatting/linting + `devShell`
+  (`devshell.nix`).
+- **`modules/system/`**: OS-level behavior without software lists:
+  - `nix.nix`: Nix daemon settings, trusted users, Cachix binary caches.
+  - `darwin.nix`: macOS defaults, `my.darwin.dock.*`, primary user, Fish login shell.
+  - `homebrew.nix`: `nix-homebrew` engine and `my.darwin.homebrew.*` merge/exclude logic.
+- **`modules/packages/`**: Single source of truth for **what is installed**, split
+  across the three installation channels:
+  - `nix.nix`: OS-level Nix (`tailscale`, `nerd-fonts.jetbrains-mono`, `mas`, Fish registration).
+  - `hm.nix`: Home Manager CLI packages and `programs.*.enable` toggles
+    (`packages-headless` cross-platform + `packages-desktop`).
+  - `brew.nix`: Shared macOS Homebrew formulae, casks (including GUI apps
+    configured by HM such as Ghostty and Zed), and Mac App Store apps.
+- **`modules/configs/`**: Passive Home Manager configurations (**how programs are
+  configured**). Config files remain self-contained and only take effect when
+  enabled in `packages/hm.nix` or a host:
+  - `base.nix` (`stateVersion`, Catppuccin `macchiato` + `lavender`, Darwin HM bridge),
+    `mirrors-cn.nix`, `cli.nix`, `dev.nix`, `fish.nix`, `starship.nix`, `yazi.nix`,
+    `ghostty.nix`, `aerospace.nix`, `nvim/` (`_config/` Lua tree), and `zed/`
+    (Delta-only `_settings.nix`, `_languages.nix`, `_extensions.nix`).
+- **`modules/profiles/`**: Composed presets (`darwin-workstation.nix`, `linux-dev.nix`).
+- **`modules/hosts/`**: Machine-specific overrides (`mba-m4.nix`, `mbp-m1pro.nix`).
 
 ## 🚀 Getting Started
 
@@ -61,26 +64,22 @@ Available hosts:
 | `mba-m4` | MacBook Air (M4) |
 | `mbp-m1pro` | MacBook Pro (M1 Pro) |
 
-When the managed `fish` shell is active, `drb` is a shortcut for rebuilding
-and switching the current Darwin host. Additional shortcuts include `nfu`
-(`nix flake update`), `nfl` (`nix flake lock`), and `nfc` (`nix flake check`).
+When the managed `fish` shell is active, `drb` rebuilds and switches the current
+Darwin host. Additional shortcuts include `nfu` (`nix flake update`), `nfl`
+(`nix flake lock`), and `nfc` (`nix flake check`).
 
 ## 🛠️ Architecture Highlights
 
-- **Opt-in App Suites**: macOS GUI apps are grouped into suites (`browser`,
-  `utilities`, `fonts`, `ai`, `network`, `development`, `productivity`,
-  `communication`, `office`, `iWork`). Each host opts in by setting
-  `my.darwin.suites.<name> = true`.
-- **Profiles + split program files**: Enabling `my.home.profiles.base` always
-  includes nvim, fish, starship, yazi, and ghostty. Configs are split under
-  `home/programs/` because they are long, not because they are optional.
-  Enabling `dev` also includes Zed. Only **Aerospace** is a real per-host toggle
-  via `my.home.programs.aerospace` (default off).
-- **Extra Packages per Host**: Hosts can add machine-specific Home Manager
-  packages via `my.home.extraPackages`.
-- **Dynamic Variables**: `hostname` and `username` are passed down through the
-  module system via `specialArgs`, avoiding hardcoded paths and making the setup
-  adaptable for new Darwin hosts.
+- **Installation vs Configuration Separation**: Install lists live exclusively in
+  `modules/packages/{nix,hm,brew}.nix` (and host overrides in `modules/hosts/`),
+  while `modules/configs/` holds passive Home Manager configurations.
+- **Self-Contained Home Manager**: `homeManager` modules never depend on
+  `osConfig` or macOS-only packages (`mas` lives in `packages/nix.nix`, China
+  mirrors live in optional `mirrors-cn.nix`), verified on every `nix flake check`
+  via `eval-linux-home`.
+- **Single-Source Host Derivation**: `modules/hosts/<name>.nix` builds atop
+  `darwin.workstation` and `mkDarwinHost`, declaring only host-specific apps,
+  window manager toggles (`aerospace`), and Dock layout.
 - **Declarative Everything**:
   - Mac apps and casks are managed via `nix-homebrew`. Private GitHub taps
     need `HOMEBREW_GITHUB_API_TOKEN` in `~/.homebrew/brew.env` (not in Nix),
@@ -88,10 +87,7 @@ and switching the current Darwin host. Additional shortcuts include `nfu`
     variables.
   - System preferences are managed via `nix-darwin`.
   - Dev tools, CLI apps, editor settings, and dotfiles are managed via
-    `home-manager` native programs.
-  - Project language toolchains are provided through per-project flake
-    templates instead of the global user profile.
-- **Templates over global toolchains**: Project dev-shell templates live in
-  [Sonatelle/prelude](https://github.com/Sonatelle/prelude). The `mkdev` fish
-  shortcut initializes a project from a Prelude template
-  (`default`, `go`, `rust`, `python`).
+    Home Manager.
+  - Project language toolchains live in
+    [Sonatelle/prelude](https://github.com/Sonatelle/prelude), initialized with
+    `mkdev` (`default`, `go`, `rust`, `python`).
