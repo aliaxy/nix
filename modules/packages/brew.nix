@@ -23,7 +23,6 @@ _: {
 
         # AI desktop apps
         "chatgpt"
-        "claude"
         "antigravity"
         "grok-bot"
         "codexbar"
