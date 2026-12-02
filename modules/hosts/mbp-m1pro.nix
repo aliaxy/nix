@@ -5,7 +5,10 @@
     username = "aliaxy";
     modules = [
       config.flake.modules.darwin.workstation
-      {
+      ({pkgs, ...}: {
+        # Headless Mac driving a 1K display — use hinted Maple Mono for crisp low-DPI rendering.
+        my.darwin.fonts.mapleMono = pkgs.maple-mono.NF-CN;
+
         my.darwin.dock = {
           autohide = false;
           persistentApps = [
@@ -33,7 +36,7 @@
           "iina"
           "blender"
         ];
-      }
+      })
     ];
   };
 }

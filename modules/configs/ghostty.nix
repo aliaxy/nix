@@ -21,7 +21,7 @@ _: {
 
         # ── Font ────────────────────────────────────────────────────────────────
         font-family = [
-          "JetBrainsMono Nerd Font"
+          "Maple Mono NF CN"
           "PingFang SC"
         ];
         font-style = "default";
