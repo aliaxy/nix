@@ -20,7 +20,6 @@
             "/Applications/Ghostty.app"
             "/Applications/Google Chrome.app"
             "/Applications/ChatGPT.app"
-            "/Applications/Claude.app"
             "/Applications/Antigravity.app"
             "/Applications/Sublime Text.app"
             "/Applications/Zed.app"
