@@ -9,7 +9,8 @@ _: {
       enableDefaultConfig = false;
       settings = {
         "github.com" = {
-          hostname = "github.com";
+          hostname = "ssh.github.com";
+          port = "443";
           user = "git";
           identityFile = "~/.ssh/id_ed25519_github";
         };
