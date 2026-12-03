@@ -95,7 +95,7 @@ _: {
           ];
           alt-c = [
             "workspace 4"
-            "exec-and-forget open -a Claude"
+            "exec-and-forget open -a Antigravity"
           ];
 
           alt-a = "exec-and-forget open -a 'Activity Monitor'";
