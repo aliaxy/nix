@@ -1,6 +1,10 @@
 # Passive developer tooling configurations (VCS, SSH, direnv, devenv).
 _: {
-  flake.modules.homeManager.config-dev = _: {
+  flake.modules.homeManager.config-dev = {
+    config,
+    lib,
+    ...
+  }: {
     home.sessionPath = [
       "$HOME/.local/bin"
     ];
@@ -61,6 +65,16 @@ _: {
       enableFishIntegration = true;
       nix-direnv.enable = true;
 
+      # Lazily load devenv's direnvrc so its internal helpers (_nix_import_env,
+      # _nix_direnv_preflight) never clobber nix-direnv in `use flake` projects.
+      stdlib = lib.mkIf config.programs.devenv.enable ''
+        use_devenv() {
+          export DEVENV_BIN="''${DEVENV_BIN:-${lib.getExe config.programs.devenv.package}}"
+          eval "$("$DEVENV_BIN" direnvrc)"
+          use_devenv "$@"
+        }
+      '';
+
       config = {
         global = {
           hide_env_diff = true;
@@ -68,8 +82,13 @@ _: {
       };
     };
 
+    # Route auto-activation exclusively through direnv so Ghostty and Zed share
+    # one environment mechanism (HM shell integrations default to true).
     programs.devenv = {
-      enableFishIntegration = true;
+      enableBashIntegration = false;
+      enableFishIntegration = false;
+      enableNushellIntegration = false;
+      enableZshIntegration = false;
     };
   };
 }
