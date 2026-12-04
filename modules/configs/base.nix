@@ -47,6 +47,7 @@
   flake.modules.homeManager.configs = {
     imports = with config.flake.modules.homeManager; [
       config-base
+      config-agents
       config-cli
       config-dev
       config-fish
