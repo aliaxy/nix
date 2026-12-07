@@ -1,10 +1,10 @@
 # Unified formatting/linting via treefmt-nix and developer shell.
 _: {
-  perSystem = {pkgs, ...}: {
+  perSystem = { pkgs, ... }: {
     treefmt = {
       projectRootFile = "flake.nix";
       programs = {
-        alejandra.enable = true;
+        nixfmt.enable = true;
         deadnix.enable = true;
         statix.enable = true;
       };
@@ -12,7 +12,7 @@ _: {
 
     devShells.default = pkgs.mkShellNoCC {
       packages = with pkgs; [
-        alejandra
+        nixfmt
         deadnix
         statix
         nixd

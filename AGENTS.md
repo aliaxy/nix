@@ -21,7 +21,7 @@ Run commands from the repository root. Note that Nix flakes only include
 tracked or intent-to-add files in Git repositories (`git add -N modules` when
 adding new files before committing).
 
-- `nix fmt`: format and lint the tree via `treefmt-nix` (`alejandra`,
+- `nix fmt`: format and lint the tree via `treefmt-nix` (`nixfmt`,
   `deadnix`, `statix`).
 - `nix flake show`: inspect exported outputs and catch basic flake issues.
 - `nix flake check`: run formatting/lint checks plus host and cross-platform
@@ -70,7 +70,7 @@ nix/
   - `checks.nix` automatically derives `eval-<host>` from
     `darwinConfigurations` and evaluates `eval-linux-home` (headless
     `x86_64-linux` Home Manager) to catch Darwin leaks early.
-  - `devshell.nix` wires `treefmt-nix` (`alejandra`, `deadnix`, `statix`) and
+  - `devshell.nix` wires `treefmt-nix` (`nixfmt`, `deadnix`, `statix`) and
     `devShells.default`.
 - **`modules/system/`**:
   - `nix.nix` sets Nix daemon flags, trusted user (`username`), binary caches,
@@ -179,7 +179,7 @@ nix/
 
 ## Validation Strategy
 
-1. Run `nix fmt` so formatting and lints (`alejandra`, `deadnix`, `statix`)
+1. Run `nix fmt` so formatting and lints (`nixfmt`, `deadnix`, `statix`)
    stay clean.
 2. Run `git diff --check` for whitespace and patch hygiene.
 3. Run `nix flake show` for output-level validation.

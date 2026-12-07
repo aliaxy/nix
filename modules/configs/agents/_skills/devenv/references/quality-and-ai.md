@@ -3,7 +3,22 @@
 ## `devenv/quality.nix` (Files, Treefmt, Git Hooks, Claude Code, Devcontainer)
 
 ```nix
-{ pkgs, lib, config, ... }: {
+{ pkgs, lib, config, ... }:
+let
+  biomeSettings = {
+    formatter = {
+      indentStyle = "space";
+      indentWidth = 2;
+      lineWidth = 100;
+    };
+    javascript.formatter = {
+      quoteStyle = "double";
+      semicolons = "always";
+      trailingCommas = "all";
+    };
+  };
+in
+{
   files = {
     ".golangci.yml" = {
       copyMode = "copy";
@@ -12,15 +27,36 @@
         linters.default = "standard";
       };
     };
+
+    "biome.json" = {
+      copyMode = "copy";
+      json = biomeSettings;
+    };
   };
 
   treefmt = {
     enable = true;
     config = {
       programs = {
-        gofmt.enable = true;
+        gofumpt.enable = true;
         nixfmt.enable = true;
-        prettier.enable = true;
+        biome = {
+          enable = true;
+          formatCommand = "format";
+          settings = biomeSettings;
+        };
+        yamlfmt = {
+          enable = true;
+          settings.formatter = {
+            type = "basic";
+            indent = 2;
+            retain_line_breaks_single = true;
+            pad_line_comments = 1;
+            include_document_start = false;
+          };
+        };
+        tombi.enable = true;
+        rumdl-format.enable = true;
       };
       settings.global.excludes = [
         ".devenv/**"
@@ -29,14 +65,19 @@
         ".devcontainer/**"
         ".golangci.yml"
         ".pre-commit-config.yaml"
+        "biome.json"
         ".env*"
         "*.lock"
         "*.sql"
         "bin/**"
-        "secretspec.toml"
       ];
     };
   };
+
+  # Expose enabled treefmt formatters onto PATH for editors (via direnv)
+  packages = lib.optionals (!config.container.isBuilding) (
+    lib.attrValues config.treefmt.config.build.programs
+  );
 
   git-hooks.hooks = {
     treefmt.enable = true;

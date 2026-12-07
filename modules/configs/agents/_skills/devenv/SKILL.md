@@ -78,6 +78,7 @@ ls "$DEVENV_SRC/src/modules" "$DEVENV_SRC/src/modules/services" "$DEVENV_SRC/src
 
 ### `treefmt`, `git-hooks` (`prek`), & `claude.code`
 - `treefmt` attaches `devenv:treefmt:run` before `devenv:enterShell`: configure `treefmt.config.settings.global.excludes` for `.devenv/**`, `.direnv/**`, `.claude/**`, `.devcontainer/**`, `.pre-commit-config.yaml`, `*.lock`, and generated files.
+- `treefmt-nix` does **not** add enabled formatter binaries to `$PATH` by default: export `lib.attrValues config.treefmt.config.build.programs` into `packages` (gated with `!config.container.isBuilding`) so editors via `direnv` use the exact same Nix binaries without downloading plugins.
 - `git-hooks` (`prek`) runs `devenv:git-hooks:run` automatically before `devenv:enterTest`:
   - Requires a Git repo (`git init` + `git add -N` on new files).
   - Exclude `^\.envrc$` from `shellcheck` (`SC2148`).

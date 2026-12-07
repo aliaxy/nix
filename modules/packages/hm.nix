@@ -1,12 +1,12 @@
 # Channel 2: User-level Home Manager packages and program enable toggles.
 # Separated into cross-platform `packages-headless` and GUI `packages-desktop`.
 _: {
-  flake.modules.homeManager.packages-headless = {pkgs, ...}: {
+  flake.modules.homeManager.packages-headless = { pkgs, ... }: {
     home.packages = with pkgs; [
       ascii-image-converter
       nodejs
       nixd
-      alejandra
+      nixfmt
       grok-build
     ];
 

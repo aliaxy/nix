@@ -5,17 +5,23 @@
 #   a list without "..." replaces the default set entirely
 {
   C = {
-    language_servers = ["!sourcekit-lsp" "..."];
+    language_servers = [
+      "!sourcekit-lsp"
+      "..."
+    ];
     use_on_type_format = false;
     prettier.allowed = false;
-    debuggers = ["CodeLLDB"];
+    debuggers = [ "CodeLLDB" ];
   };
 
   "C++" = {
-    language_servers = ["!sourcekit-lsp" "..."];
+    language_servers = [
+      "!sourcekit-lsp"
+      "..."
+    ];
     use_on_type_format = false;
     prettier.allowed = false;
-    debuggers = ["CodeLLDB"];
+    debuggers = [ "CodeLLDB" ];
   };
 
   CSS = {
@@ -23,8 +29,10 @@
       "tailwindcss-intellisense-css"
       "!vscode-css-language-server"
       "!tailwindcss-language-server"
+      "biome"
       "..."
     ];
+    formatter.language_server.name = "biome";
     prettier.allowed = false;
   };
 
@@ -33,12 +41,15 @@
       "source.organizeImports" = true;
       "source.fixAll" = true;
     };
-    debuggers = ["Dart"];
+    debuggers = [ "Dart" ];
   };
 
   Dockerfile = {
-    language_servers = ["!docker-language-server" "..."];
-    debuggers = ["buildx-dockerfile"];
+    language_servers = [
+      "!docker-language-server"
+      "..."
+    ];
+    debuggers = [ "buildx-dockerfile" ];
   };
 
   Fish = {
@@ -58,17 +69,14 @@
       "gopls"
       "golangci-lint"
     ];
-    debuggers = ["Delve"];
+    debuggers = [ "Delve" ];
   };
 
   Java = {
     tab_size = 4;
     code_actions_on_format."source.organizeImports" = true;
-    prettier = {
-      allowed = false;
-      plugins = ["prettier-plugin-java"];
-    };
-    debuggers = ["Java"];
+    prettier.allowed = false;
+    debuggers = [ "Java" ];
   };
 
   JavaScript = {
@@ -83,6 +91,24 @@
       "source.fixAll.biome" = true;
       "source.organizeImports.biome" = true;
     };
+    prettier.allowed = false;
+  };
+
+  JSON = {
+    language_servers = [
+      "biome"
+      "..."
+    ];
+    formatter.language_server.name = "biome";
+    prettier.allowed = false;
+  };
+
+  JSONC = {
+    language_servers = [
+      "biome"
+      "..."
+    ];
+    formatter.language_server.name = "biome";
     prettier.allowed = false;
   };
 
@@ -101,21 +127,28 @@
     allow_rewrap = "anywhere";
     soft_wrap = "editor_width";
     completions.words = "disabled";
+    formatter.language_server.name = "rumdl";
     prettier.allowed = false;
   };
 
   Nginx = {
     formatter.external = {
       command = "nginxfmt";
-      arguments = ["-"];
+      arguments = [ "-" ];
     };
   };
 
   Nix = {
-    language_servers = ["!nil" "..."];
+    language_servers = [
+      "!nil"
+      "..."
+    ];
     formatter.external = {
-      command = "alejandra";
-      arguments = ["--quiet" "--"];
+      command = "nixfmt";
+      arguments = [
+        "--filename"
+        "{buffer_path}"
+      ];
     };
   };
 
@@ -132,7 +165,7 @@
     tab_size = 4;
     code_actions_on_format."source.organizeImports.ruff" = true;
     formatter.language_server.name = "ruff";
-    debuggers = ["Debugpy"];
+    debuggers = [ "Debugpy" ];
     language_servers = [
       "!basedpyright"
       "!pyright"
@@ -164,7 +197,7 @@
   Rust = {
     tab_size = 4;
     format_on_save = "on";
-    debuggers = ["CodeLLDB"];
+    debuggers = [ "CodeLLDB" ];
   };
 
   "Shell Script" = {
@@ -199,9 +232,39 @@
     ];
     formatter.external = {
       command = "swiftformat";
-      arguments = ["--stdinpath" "{buffer_path}" "--indent" "2"];
+      arguments = [
+        "--stdinpath"
+        "{buffer_path}"
+        "--indent"
+        "2"
+      ];
     };
-    debuggers = ["Swift"];
+    debuggers = [ "Swift" ];
+  };
+
+  TOML = {
+    language_servers = [
+      "!taplo"
+      "tombi"
+      "..."
+    ];
+    formatter.language_server.name = "tombi";
+    prettier.allowed = false;
+  };
+
+  TSX = {
+    language_servers = [
+      "!typescript-language-server"
+      "vtsls"
+      "biome"
+      "..."
+    ];
+    formatter.language_server.name = "biome";
+    code_actions_on_format = {
+      "source.fixAll.biome" = true;
+      "source.organizeImports.biome" = true;
+    };
+    prettier.allowed = false;
   };
 
   TypeScript = {
@@ -229,6 +292,10 @@
   };
 
   YAML = {
-    prettier.allowed = true;
+    prettier.allowed = false;
+    formatter.external = {
+      command = "yamlfmt";
+      arguments = [ "-in" ];
+    };
   };
 }
