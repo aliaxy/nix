@@ -1,6 +1,6 @@
 # Passive Starship prompt configuration.
 _: {
-  flake.modules.homeManager.config-starship = {lib, ...}: {
+  flake.modules.homeManager.config-starship = { lib, ... }: {
     programs.starship = {
       enableFishIntegration = true;
       settings = {
@@ -13,7 +13,7 @@ _: {
         command_timeout = 5000;
 
         # Show the time module on the right side of the prompt.
-        right_format = lib.concatStrings ["$time"];
+        right_format = lib.concatStrings [ "$time" ];
 
         time = {
           disabled = true; # Toggle to false to display the clock.

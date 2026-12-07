@@ -1,11 +1,11 @@
 # MacBook Pro M1 Pro — host-specific overrides on top of `darwin.workstation`.
-{config, ...}: {
+{ config, ... }: {
   flake.darwinConfigurations.mbp-m1pro = config.flake.lib.mkDarwinHost {
     hostname = "mbp-m1pro";
     username = "aliaxy";
     modules = [
       config.flake.modules.darwin.workstation
-      ({pkgs, ...}: {
+      ({ pkgs, ... }: {
         # Headless Mac driving a 1K display — use hinted Maple Mono for crisp low-DPI rendering.
         my.darwin.fonts.mapleMono = pkgs.maple-mono.NF-CN;
 

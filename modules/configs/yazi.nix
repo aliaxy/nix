@@ -1,6 +1,6 @@
 # Passive Yazi terminal file manager configuration.
 _: {
-  flake.modules.homeManager.config-yazi = {pkgs, ...}: {
+  flake.modules.homeManager.config-yazi = { pkgs, ... }: {
     programs.yazi = {
       enableFishIntegration = true;
 

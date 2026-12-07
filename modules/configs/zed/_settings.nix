@@ -129,8 +129,13 @@
       "**/{zed,Zed}/{settings,keymap,tasks,debug}.json"
       "tsconfig*.json"
     ];
-    Markdown = [".rules" ".cursorrules" ".windsurfrules" ".clinerules"];
-    "Shell Script" = [".env.*"];
+    Markdown = [
+      ".rules"
+      ".cursorrules"
+      ".windsurfrules"
+      ".clinerules"
+    ];
+    "Shell Script" = [ ".env.*" ];
   };
 
   # ── LSP ──────────────────────────────────────────────────────────────────
@@ -182,7 +187,10 @@
       check_updates = "always";
     };
 
-    buf.binary.arguments = ["lsp" "serve"];
+    buf.binary.arguments = [
+      "lsp"
+      "serve"
+    ];
 
     just-lsp.initialization_options = {
       formatting.indentation = "  ";
@@ -199,7 +207,12 @@
     option_as_meta = true;
     max_scroll_history_lines = 50000;
     detect_venv.on = {
-      directories = [".env" "env" ".venv" "venv"];
+      directories = [
+        ".env"
+        "env"
+        ".venv"
+        "venv"
+      ];
       activate_script = "fish";
       conda_manager = "auto";
     };
@@ -215,8 +228,8 @@
       enable_thinking = true;
       effort = "high";
     };
-    favorite_models = [];
-    model_parameters = [];
+    favorite_models = [ ];
+    model_parameters = [ ];
   };
 
   edit_predictions = {
@@ -251,12 +264,12 @@
     {
       kind = "process:exec";
       command = "*";
-      args = ["**"];
+      args = [ "**" ];
     }
     {
       kind = "download_file";
       host = "*";
-      path = ["**"];
+      path = [ "**" ];
     }
     {
       kind = "npm:install";

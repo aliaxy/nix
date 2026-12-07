@@ -1,45 +1,46 @@
 # Passive Fish shell configuration: interactive init, aliases, functions, plugins.
 _: {
-  flake.modules.homeManager.config-fish = {
-    hostname,
-    lib,
-    pkgs,
-    ...
-  }: {
-    programs.fish = {
-      interactiveShellInit = ''
-        set fish_greeting # suppress the default greeting
+  flake.modules.homeManager.config-fish =
+    {
+      hostname,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      programs.fish = {
+        interactiveShellInit = ''
+          set fish_greeting # suppress the default greeting
 
-        # fix starship prompt to only have newlines after the first command
-        # https://github.com/starship/starship/issues/560#issuecomment-2409922650
-        function prompt_newline --on-event fish_postexec
-        end
+          # fix starship prompt to only have newlines after the first command
+          # https://github.com/starship/starship/issues/560#issuecomment-2409922650
+          function prompt_newline --on-event fish_postexec
+          end
 
-        function starship_transient_prompt_func
-          tput cuu1
-          starship module character
-        end
-      '';
+          function starship_transient_prompt_func
+            tput cuu1
+            starship module character
+          end
+        '';
 
-      shellAliases = {
-        ls = "eza";
-        la = "ls -a";
-        ll = "ls -lh";
-        lla = "ll -a";
-        lg = "lla --git";
-        tree = "ls -T";
-        rmi = "rm -i";
-        cat = "bat";
-        jy = "fastfetch";
-        ngc = "nix-collect-garbage -d";
-        nfu = "nix flake update";
-        nfl = "nix flake lock";
-        nfc = "nix flake check";
-        da = "direnv allow";
-      };
+        shellAliases = {
+          ls = "eza";
+          la = "ls -a";
+          ll = "ls -lh";
+          lla = "ll -a";
+          lg = "lla --git";
+          tree = "ls -T";
+          rmi = "rm -i";
+          cat = "bat";
+          jy = "fastfetch";
+          ngc = "nix-collect-garbage -d";
+          nfu = "nix flake update";
+          nfl = "nix flake lock";
+          nfc = "nix flake check";
+          da = "direnv allow";
+        };
 
-      functions =
-        {
+        functions = {
           mkdev = {
             description = "Init a Prelude dev shell template (github:Sonatelle/prelude)";
             body = ''
@@ -59,17 +60,17 @@ _: {
           };
         };
 
-      plugins = [
-        {
-          name = "fish-completion-sync";
-          src = pkgs.fetchFromGitHub {
-            owner = "iynaix";
-            repo = "fish-completion-sync";
-            rev = "4f058ad2986727a5f510e757bc82cbbfca4596f0";
-            hash = "sha256-kHpdCQdYcpvi9EFM/uZXv93mZqlk1zCi2DRhWaDyK5g=";
-          };
-        }
-      ];
+        plugins = [
+          {
+            name = "fish-completion-sync";
+            src = pkgs.fetchFromGitHub {
+              owner = "iynaix";
+              repo = "fish-completion-sync";
+              rev = "4f058ad2986727a5f510e757bc82cbbfca4596f0";
+              hash = "sha256-kHpdCQdYcpvi9EFM/uZXv93mZqlk1zCi2DRhWaDyK5g=";
+            };
+          }
+        ];
+      };
     };
-  };
 }

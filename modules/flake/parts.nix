@@ -3,7 +3,8 @@
   inputs,
   lib,
   ...
-}: {
+}:
+{
   imports = [
     inputs.flake-parts.flakeModules.modules
     inputs.treefmt-nix.flakeModule
@@ -12,13 +13,13 @@
   options.flake = {
     darwinConfigurations = lib.mkOption {
       type = lib.types.lazyAttrsOf lib.types.raw;
-      default = {};
+      default = { };
       description = "Instantiated nix-darwin host configurations.";
     };
 
     homeConfigurations = lib.mkOption {
       type = lib.types.lazyAttrsOf lib.types.raw;
-      default = {};
+      default = { };
       description = "Instantiated standalone Home Manager configurations.";
     };
   };

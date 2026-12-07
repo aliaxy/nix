@@ -3,24 +3,27 @@
   config,
   inputs,
   ...
-}: {
-  flake.modules.darwin.home-bridge = {
-    username,
-    hostname,
-    ...
-  }: {
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      extraSpecialArgs = {
-        inherit
-          inputs
-          username
-          hostname
-          ;
+}:
+{
+  flake.modules.darwin.home-bridge =
+    {
+      username,
+      hostname,
+      ...
+    }:
+    {
+      home-manager = {
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        extraSpecialArgs = {
+          inherit
+            inputs
+            username
+            hostname
+            ;
+        };
       };
     };
-  };
 
   flake.modules.homeManager.config-base = _: {
     imports = [

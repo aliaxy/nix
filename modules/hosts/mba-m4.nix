@@ -1,11 +1,11 @@
 # MacBook Air M4 — host-specific overrides on top of `darwin.workstation`.
-{config, ...}: {
+{ config, ... }: {
   flake.darwinConfigurations.mba-m4 = config.flake.lib.mkDarwinHost {
     hostname = "mba-m4";
     username = "aliaxy";
     modules = [
       config.flake.modules.darwin.workstation
-      ({username, ...}: {
+      ({ username, ... }: {
         home-manager.users.${username}.programs.aerospace.enable = true;
 
         my.darwin.homebrew = {

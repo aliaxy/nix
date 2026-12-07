@@ -1,6 +1,7 @@
 # Common Nix daemon settings shared across Darwin and future NixOS hosts.
-_: let
-  sharedNix = {username, ...}: {
+_:
+let
+  sharedNix = { username, ... }: {
     nix.settings = {
       experimental-features = "nix-command flakes";
       extra-trusted-users = [
@@ -18,7 +19,8 @@ _: let
 
     nixpkgs.config.allowUnfree = true;
   };
-in {
+in
+{
   flake.modules.darwin.system-nix = sharedNix;
   flake.modules.nixos.system-nix = sharedNix;
 }
