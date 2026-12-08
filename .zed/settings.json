@@ -1,0 +1,21 @@
+{
+  "lsp": {
+    "nixd": {
+      "settings": {
+        "nixd": {
+          "nixpkgs": {
+            "expr": "import (builtins.getFlake (\"git+file://\" + toString ./.)).inputs.nixpkgs { }"
+          },
+          "options": {
+            "nix-darwin": {
+              "expr": "(builtins.getFlake (\"git+file://\" + toString ./.)).darwinConfigurations.mba-m4.options"
+            },
+            "home-manager": {
+              "expr": "(builtins.getFlake (\"git+file://\" + toString ./.)).darwinConfigurations.mba-m4.options.home-manager.users.type.getSubOptions []"
+            }
+          }
+        }
+      }
+    }
+  }
+}
