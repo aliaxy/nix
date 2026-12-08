@@ -45,6 +45,12 @@ _: {
           [MD060]
           style = "aligned"
         '';
+
+        # Keep top-level keys before optional `[[index]]` appended by mirrors-cn.nix.
+        "uv/uv.toml".text = lib.mkBefore ''
+          python-downloads = "never"
+          python-preference = "only-system"
+        '';
       };
 
       programs.ssh = {
