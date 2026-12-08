@@ -4,9 +4,13 @@ _: {
   flake.modules.homeManager.packages-headless = { pkgs, ... }: {
     home.packages = with pkgs; [
       ascii-image-converter
+      biome
       nodejs
       nixd
       nixfmt
+      rumdl
+      tombi
+      yamlfmt
       grok-build
     ];
 
