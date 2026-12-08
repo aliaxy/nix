@@ -37,7 +37,7 @@ allow_unfree: true
 allow_unsupported_system: false
 
 clean:
-  enabled: false
+  enabled: false # set true to block stray host AWS_*/API/prod tokens from leaking into dev/tests
   keep:
     - HOME
     - USER
@@ -46,21 +46,53 @@ clean:
 
 secretspec:
   enable: true
-  provider: dotenv # switch to keyring / 1password / sops without editing devenv.nix
+  provider: keyring # prefer keyring / 1password / sops for real secrets; override with SECRETSPEC_PROVIDER=env in CI (dotenv for non-sensitive demos only)
   profile: default
 ```
 
-## 2. `secretspec.toml` + `.envrc` + `devenv.local.nix.example`
+## 2. Secrets (`secretspec`), `dotenv`, `.gitignore`, `.envrc` & Local Overrides
 
 ```toml
-# secretspec.toml (committed)
+# secretspec.toml (committed schema only — never commit secret values)
 [project]
 name = "myapp"
 revision = "1.0"
-require_reason = false # optional: omit or set "agents" when strict prompt audit is desired
+# Keep default `require_reason = "agents"` for real secrets; only set `false` in non-sensitive demos.
+# require_reason = false
 
 [profiles.default]
 APP_SECRET = { description = "Signing secret", required = true }
+```
+
+```nix
+# Non-sensitive local defaults only (`dotenv` feeds `config.env`, which enters `/nix/store`).
+# Keep real credentials in `secretspec` and consume them at runtime from process env —
+# never copy real `config.secretspec.secrets.*` values into `env.*`, `files.*`, or `scripts.*`.
+{ ... }: {
+  dotenv = {
+    enable = true;
+    filename = [ ".env" ".env.local" ];
+    # substitution = false; # default: keeps `$` in passwords/hashes literal
+  };
+}
+```
+
+```gitignore
+# .gitignore (committed)
+.devenv/
+.direnv/
+devenv.local.nix
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+```
+
+```bash
+# .env.example (committed placeholders only)
+APP_ENV=development
+LOG_LEVEL=info
 ```
 
 ```bash

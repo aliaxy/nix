@@ -32,6 +32,8 @@ programs.devenv = {
 
 In Zed `settings.json`, set `"load_direnv": "direct"` (works from Spotlight/Dock without launching Zed from terminal).
 
+> **Home Manager `mutableUserSettings` note**: `programs.zed-editor` defaults to `mutableUserSettings = true` (recursive JSON merge `$dynamic * $static`), which replaces arrays but **never deletes removed object keys** (e.g., `auto_install_extensions.<ext>` or removed `languages.*` fields). After removing an extension or language option in Nix, remove the stale key from `~/.config/zed/settings.json` (or `rm ~/.config/zed/settings.json` before rebuilding) and uninstall the cached extension in Zed so Zed does not auto-reinstall it.
+
 ## 2. Essential `devenv` CLI Quick Reference
 
 | Command | Purpose |

@@ -16,6 +16,7 @@ let
       semicolons = "always";
       trailingCommas = "all";
     };
+    css.parser.tailwindDirectives = true;
   };
 in
 {
@@ -58,19 +59,39 @@ in
         tombi.enable = true;
         rumdl-format.enable = true;
       };
-      settings.global.excludes = [
-        ".devenv/**"
-        ".direnv/**"
-        ".claude/**"
-        ".devcontainer/**"
-        ".golangci.yml"
-        ".pre-commit-config.yaml"
-        "biome.json"
-        ".env*"
-        "*.lock"
-        "*.sql"
-        "bin/**"
-      ];
+      settings = {
+        # Biome 2.x scopes `--config-path` to the config file's parent directory,
+        # ignoring `/nix/store/...` configs for project files; read `./biome.json` instead.
+        formatter.biome.options = lib.mkForce [
+          "format"
+          "--write"
+          "--no-errors-on-unmatched"
+        ];
+        formatter.rumdl-format.options = lib.mkAfter [
+          "--config"
+          "line-length = 120"
+          "--config"
+          ''disable = ["MD033", "MD041"]''
+          "--config"
+          ''extend-enable = ["MD060", "MD089"]''
+          "--config"
+          ''MD060.style = "aligned"''
+        ];
+        global.excludes = [
+          ".devenv/**"
+          ".direnv/**"
+          ".claude/**"
+          ".devcontainer/**"
+          ".zed/**"
+          ".golangci.yml"
+          ".pre-commit-config.yaml"
+          "biome.json"
+          ".env*"
+          "*.lock"
+          "*.sql"
+          "bin/**"
+        ];
+      };
     };
   };
 
@@ -81,6 +102,9 @@ in
 
   git-hooks.hooks = {
     treefmt.enable = true;
+    # Secret leak prevention (gitleaks / trufflehog also built into git-hooks.nix)
+    ripsecrets.enable = true;
+    detect-private-keys.enable = true;
     golangci-lint = {
       enable = true;
       package = pkgs.golangci-lint;
@@ -104,7 +128,8 @@ in
   claude.code = {
     enable = true;
     permissions.rules = {
-      Edit.deny = [ ".env" ".env.*" ];
+      Read.deny = [ ".env" ".env.*" "*.pem" "*.key" "secrets.*" ];
+      Edit.deny = [ ".env" ".env.*" "*.pem" "*.key" "secrets.*" ];
       Bash = {
         allow = [ "go test:*" "devenv tasks:*" "devenv test" ];
         deny = [ "rm -rf:*" ];

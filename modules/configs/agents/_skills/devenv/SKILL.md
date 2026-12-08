@@ -19,6 +19,7 @@ Use this skill when building or debugging declarative developer environments wit
 | `quality.nix` (`files`, `treefmt`, `git-hooks`, `difftastic`, `claude.code`, `devcontainer`, `cachix`) | [quality-and-ai.md](./references/quality-and-ai.md) |
 | `delivery.nix` (`lib.fileset`, Go `vendorHash`, `outputs`, `containers`, `profiles`) | [delivery-and-profiles.md](./references/delivery-and-profiles.md) |
 | Home Manager + `direnv` + Zed integration & `devenv` CLI quick reference | [editor-and-cli.md](./references/editor-and-cli.md) |
+| Per-language LSP + toolchain recipes (Go, TS, Python, Rust, C++, Docker, `nixd`) | [lsp-and-languages.md](./references/lsp-and-languages.md) |
 
 ## 1. Recommended Modular Layout
 
@@ -79,16 +80,20 @@ ls "$DEVENV_SRC/src/modules" "$DEVENV_SRC/src/modules/services" "$DEVENV_SRC/src
 ### `treefmt`, `git-hooks` (`prek`), & `claude.code`
 - `treefmt` attaches `devenv:treefmt:run` before `devenv:enterShell`: configure `treefmt.config.settings.global.excludes` for `.devenv/**`, `.direnv/**`, `.claude/**`, `.devcontainer/**`, `.pre-commit-config.yaml`, `*.lock`, and generated files.
 - `treefmt-nix` does **not** add enabled formatter binaries to `$PATH` by default: export `lib.attrValues config.treefmt.config.build.programs` into `packages` (gated with `!config.container.isBuilding`) so editors via `direnv` use the exact same Nix binaries without downloading plugins.
+- Biome 2.x scopes `--config-path` to the config's parent directory (ignoring `treefmt-nix`'s `/nix/store/...` config for project files): generate `./biome.json` via `files` and set `treefmt.config.settings.formatter.biome.options = lib.mkForce [ "format" "--write" "--no-errors-on-unmatched" ];`.
+- `rumdl 0.3.x` LSP inline settings ignore opt-in rules (`MD060`/`MD089`): manage global defaults in Home Manager's `~/.config/rumdl/rumdl.toml` (native XDG fallback for both `rumdl server` and CLI) and mirror inline `--config` overrides in `treefmt.config.settings.formatter.rumdl-format.options = lib.mkAfter [ ... ];` without scattering `.rumdl.toml` files in repos.
 - `git-hooks` (`prek`) runs `devenv:git-hooks:run` automatically before `devenv:enterTest`:
   - Requires a Git repo (`git init` + `git add -N` on new files).
   - Exclude `^\.envrc$` from `shellcheck` (`SC2148`).
   - `golangci-lint` v2.x requires `version: "2"` in `.golangci.yml`.
 - **Do not** set `claude.code.hooks.git-hooks-run.enable = true;`—`git-hooks-run` is an option with a default attrset containing `command`, so assigning `{ enable = true; }` wipes out `command` and fails evaluation. Leave it unset; it auto-enables when `git-hooks` is active.
 
-### `secretspec`
-- Configured in `devenv.yaml` (`secretspec: { enable, provider, profile }`) + `secretspec.toml`; `config.secretspec.*` is **read-only** inside `devenv.nix`.
-- With `provider: dotenv`, `.env` must exist on disk before evaluation.
-- `secretspec` defaults `require_reason` to `"agents"`; in dev/demo templates where coding agents run `devenv` commands automatically, set `require_reason = false` under `[project]` in `secretspec.toml` (or pass `SECRETSPEC_REASON`).
+### Secrets & Safe Environment Variables
+- **Never bake real secrets into `/nix/store`**: anything placed in `env.*`, `files.*`, `scripts.*`, `outputs.*`, or `containers.*` is serialized into world-readable `/nix/store`. `dotenv.enable = true` also populates `config.env` (`dotenv.substitution` defaults to `false` so `$` in passwords stays literal)—keep `dotenv` and `env.*` strictly for non-sensitive local config or dummy dev placeholders.
+- **Use `secretspec` for real credentials**: configured in `devenv.yaml` (`secretspec: { enable, provider, profile }`) + committed `secretspec.toml` schema (`config.secretspec.*` is **read-only** in `devenv.nix`). Prefer `keyring` (macOS Keychain / Linux Secret Service), `1password`, or `sops` locally and override with `SECRETSPEC_PROVIDER=env` in CI; reserve `provider: dotenv` for non-sensitive demos (where `.env` must exist before evaluation). Let the `devenv` CLI inject secrets at runtime—do **not** copy real secrets from `config.secretspec.secrets.*` into `env.*` / `files.*` / `scripts.*`.
+- **AI agent audit (`require_reason`)**: `secretspec` defaults `require_reason` to `"agents"` to guard real secrets from silent agent reads; keep the default for real-secret repos and only set `require_reason = false` in non-sensitive local/demo repos (or pass `SECRETSPEC_REASON`).
+- **Git, agent, & editor boundaries**: gitignore `.env`, `.env.*` (`!.env.example`), `devenv.local.nix`, `*.pem`, `*.key`; enable `git-hooks` secret scanners (`ripsecrets` / `detect-private-keys` / `gitleaks`); deny **both** `Read` and `Edit` on sensitive files in `claude.code.permissions.rules`; exclude sensitive globs in Zed `edit_predictions.disabled_globs`.
+- **Host env isolation**: set `clean.enabled: true` with an explicit `keep` allowlist in `devenv.yaml` when you need a hermetic shell that blocks stray host `AWS_*` / prod tokens from leaking into dev processes or tests.
 
 ### `outputs` & `containers` (Especially Go + macOS)
 - Filter `src` with `lib.fileset.toSource` (include only `go.mod`, `go.sum`, `cmd`, `internal`, etc.) so `.env` and `.devenv` never enter `/nix/store`.
