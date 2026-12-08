@@ -62,13 +62,24 @@ Pair with `.golangci.yml` generated via `files.".golangci.yml"` (`version = "2";
 
 ## Python (`ty` + `ruff`)
 
-`devenv` defaults `languages.python.lsp.package` to `pkgs.pyright`. Override it to `pkgs.ty`, and enable `treefmt.config.programs.ruff-format` / `ruff-check` (or add `pkgs.ruff`). In Zed `Python.language_servers`, exclude `"!pyrefly"` alongside `"!basedpyright"` / `"!pyright"` / `"!pylsp"` so Zed does not launch `pyrefly` alongside `ty`:
+`devenv` defaults `languages.python.lsp.package` to `pkgs.pyright`. Override it to `pkgs.ty`, and enable `treefmt.config.programs.ruff-format` / `ruff-check` (or add `pkgs.ruff`). In Zed `Python.language_servers`, exclude `"!pyrefly"` alongside `"!basedpyright"` / `"!pyright"` / `"!pylsp"` so Zed does not launch `pyrefly` alongside `ty`.
+
+When using `uv`, setting `uv.enable = true` alone only exports `UV_PROJECT_ENVIRONMENT` (`.devenv/state/venv`) without activating or exporting `VIRTUAL_ENV`, causing `ty` to fall back to system/`~/.local/share/uv/python/` and fail to resolve installed packages. Always pair `uv.enable = true` with `venv.enable = true` (and `uv.sync.enable = true` + `directory` when `pyproject.toml` lives in a subdirectory):
 
 ```nix
 { pkgs, ... }: {
   languages.python = {
     enable = true;
+    directory = "./py-labs"; # omit when pyproject.toml is at repo root
     lsp.package = pkgs.ty;
+    venv.enable = true;
+    uv = {
+      enable = true;
+      sync = {
+        enable = true;
+        allExtras = true; # optional
+      };
+    };
   };
 }
 ```
