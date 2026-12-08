@@ -12,7 +12,7 @@ _: {
       ];
 
       # Global fallback style configs when a project does not provide its own
-      # `.yamlfmt` or `tombi.toml` (both tools natively fall back to XDG config).
+      # `.yamlfmt`, `tombi.toml`, or `.rumdl.toml` (all three natively fall back to XDG config).
       xdg.configFile = {
         "yamlfmt/.yamlfmt".text = ''
           formatter:
@@ -34,6 +34,16 @@ _: {
           indent-sub-tables = false
           indent-table-key-value-pairs = false
           key-value-equals-sign-alignment = false
+        '';
+
+        "rumdl/rumdl.toml".text = ''
+          [global]
+          line-length = 120
+          disable = ["MD033", "MD041"]
+          extend-enable = ["MD060", "MD089"]
+
+          [MD060]
+          style = "aligned"
         '';
       };
 

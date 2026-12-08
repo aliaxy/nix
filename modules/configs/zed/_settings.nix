@@ -168,13 +168,24 @@
       ];
     };
 
-    gopls.initialization_options.gofumpt = true;
+    gopls.initialization_options = {
+      gofumpt = true;
+      staticcheck = true;
+      usePlaceholders = true;
+      hints = {
+        assignVariableTypes = true;
+        compositeLiteralFields = true;
+        compositeLiteralTypes = true;
+        constantValues = true;
+        functionTypeParameters = true;
+        parameterNames = true;
+        rangeVariableTypes = true;
+      };
+    };
 
     golangci-lint.initialization_options.command = [
       "golangci-lint"
       "run"
-      "--enable"
-      "revive"
       "--output.json.path"
       "stdout"
       "--show-stats=false"
@@ -196,6 +207,14 @@
       formatting.indentation = "  ";
       rules."unused-variables" = "off";
     };
+
+    rust-analyzer.initialization_options.check.command = "clippy";
+
+    docker-language-server.initialization_options.dockerfileExperimental.removeOverlappingIssues = true;
+
+    # Rules are managed globally in `~/.config/rumdl/rumdl.toml` (modules/configs/dev.nix)
+    # because rumdl 0.3.x LSP inline settings do not activate opt-in rules (MD060/MD089).
+    rumdl.settings.enableAutoFix = true;
   };
 
   # ── Integrated Terminal ──────────────────────────────────────────────────
@@ -277,19 +296,11 @@
     }
     {
       kind = "npm:install";
-      package = "dockerfile-language-server-nodejs";
-    }
-    {
-      kind = "npm:install";
-      package = "@microsoft/compose-language-service";
-    }
-    {
-      kind = "npm:install";
-      package = "graphql-language-service-cli";
-    }
-    {
-      kind = "npm:install";
       package = "@olrtg/emmet-language-server";
+    }
+    {
+      kind = "npm:install";
+      package = "typescript";
     }
   ];
 

@@ -5,7 +5,6 @@
 
   # DevOps / build files
   "dockerfile"
-  "docker-compose"
   "make"
   "ini"
   "just"
@@ -25,6 +24,7 @@
   "git-firefly"
 
   # Web / markup
+  "tsgo"
   "biome"
   "emmet"
   "vue"
@@ -47,9 +47,6 @@
 
   # Ruby
   "ruby"
-
-  # GraphQL
-  "graphql"
 
   # Protocol Buffers
   "proto"

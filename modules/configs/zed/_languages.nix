@@ -46,7 +46,8 @@
 
   Dockerfile = {
     language_servers = [
-      "!docker-language-server"
+      "docker-language-server"
+      "dockerfile-language-server"
       "..."
     ];
     debuggers = [ "buildx-dockerfile" ];
@@ -81,8 +82,10 @@
 
   JavaScript = {
     language_servers = [
+      "typescript-ls"
+      "!vtsls"
       "!typescript-language-server"
-      "vtsls"
+      "!eslint"
       "biome"
       "..."
     ];
@@ -112,8 +115,24 @@
     prettier.allowed = false;
   };
 
+  JSX = {
+    language_servers = [
+      "typescript-ls"
+      "!vtsls"
+      "!typescript-language-server"
+      "!eslint"
+      "biome"
+      "..."
+    ];
+    formatter.language_server.name = "biome";
+    code_actions_on_format = {
+      "source.fixAll.biome" = true;
+      "source.organizeImports.biome" = true;
+    };
+    prettier.allowed = false;
+  };
+
   Kotlin = {
-    format_on_save = "on";
     language_servers = [
       "!kotlin-language-server"
       "kotlin-lsp"
@@ -122,6 +141,11 @@
   };
 
   Markdown = {
+    language_servers = [
+      "rumdl"
+      "!biome"
+      "..."
+    ];
     use_on_type_format = false;
     remove_trailing_whitespace_on_save = false;
     allow_rewrap = "anywhere";
@@ -163,13 +187,17 @@
 
   Python = {
     tab_size = 4;
-    code_actions_on_format."source.organizeImports.ruff" = true;
+    code_actions_on_format = {
+      "source.fixAll.ruff" = true;
+      "source.organizeImports.ruff" = true;
+    };
     formatter.language_server.name = "ruff";
     debuggers = [ "Debugpy" ];
     language_servers = [
       "!basedpyright"
       "!pyright"
       "!pylsp"
+      "!pyrefly"
       "ruff"
       "ty"
       "..."
@@ -196,7 +224,6 @@
 
   Rust = {
     tab_size = 4;
-    format_on_save = "on";
     debuggers = [ "CodeLLDB" ];
   };
 
@@ -254,8 +281,10 @@
 
   TSX = {
     language_servers = [
+      "typescript-ls"
+      "!vtsls"
       "!typescript-language-server"
-      "vtsls"
+      "!eslint"
       "biome"
       "..."
     ];
@@ -269,8 +298,10 @@
 
   TypeScript = {
     language_servers = [
+      "typescript-ls"
+      "!vtsls"
       "!typescript-language-server"
-      "vtsls"
+      "!eslint"
       "biome"
       "..."
     ];
@@ -286,12 +317,21 @@
     language_servers = [
       "vue-language-server"
       "vtsls"
+      "!typescript-ls"
+      "!typescript-language-server"
+      "!eslint"
+      "!biome"
       "..."
     ];
     prettier.allowed = true;
   };
 
   YAML = {
+    language_servers = [
+      "!docker-compose"
+      "!biome"
+      "..."
+    ];
     prettier.allowed = false;
     formatter.external = {
       command = "yamlfmt";
