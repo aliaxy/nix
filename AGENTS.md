@@ -82,7 +82,7 @@ nix/
     belong in `~/.homebrew/brew.env` (`chmod 600`), not in Nix — rebuild
     activation does not inherit the interactive shell env (`env -i` + sudo).
 - **`modules/packages/`** (what is installed, split by install channel):
-  - `nix.nix`: OS-level Nix services and tools (`tailscale`,
+  - `nix.nix`: OS-level Nix packages, fonts, and shell registration (`maple-mono`,
     `nerd-fonts.jetbrains-mono`, `mas`, `/etc/shells` Fish registration).
   - `hm.nix`: user-level Home Manager packages and `programs.*.enable` flags,
     split into `packages-headless` (cross-platform) and `packages-desktop`.
@@ -126,7 +126,7 @@ nix/
 
 ## Common Change Locations
 
-- Add or remove OS-level Nix packages/services (e.g. Tailscale, system fonts):
+- Add or remove OS-level Nix packages/services (e.g. system fonts, OS utilities):
   edit `modules/packages/nix.nix`.
 - Add or remove user CLI tools / HM-enabled programs: edit
   `modules/packages/hm.nix` (`packages-headless` or `packages-desktop`).

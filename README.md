@@ -21,7 +21,7 @@ imported as a `flake-parts` module via `vic/import-tree`:
   - `homebrew.nix`: `nix-homebrew` engine and `my.darwin.homebrew.*` merge/exclude logic.
 - **`modules/packages/`**: Single source of truth for **what is installed**, split
   across the three installation channels:
-  - `nix.nix`: OS-level Nix (`tailscale`, `nerd-fonts.jetbrains-mono`, `mas`, Fish registration).
+  - `nix.nix`: OS-level Nix (`maple-mono`, `nerd-fonts.jetbrains-mono`, `mas`, Fish registration).
   - `hm.nix`: Home Manager CLI packages and `programs.*.enable` toggles
     (`packages-headless` cross-platform + `packages-desktop`).
   - `brew.nix`: Shared macOS Homebrew formulae, casks (including GUI apps

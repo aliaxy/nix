@@ -20,9 +20,6 @@ _: {
       };
 
       config = {
-        # System services
-        services.tailscale.enable = true;
-
         # System fonts (keep JetBrainsMono Nerd Font as backup)
         fonts.packages = [
           config.my.darwin.fonts.mapleMono
@@ -41,8 +38,6 @@ _: {
     };
 
   flake.modules.nixos.packages-nix = { pkgs, ... }: {
-    services.tailscale.enable = true;
-
     fonts.packages = [
       pkgs.maple-mono.NF-CN
       pkgs.nerd-fonts.jetbrains-mono
