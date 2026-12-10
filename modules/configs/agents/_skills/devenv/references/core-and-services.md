@@ -82,6 +82,7 @@ APP_SECRET = { description = "Signing secret", required = true }
 .devenv/
 .direnv/
 devenv.local.nix
+devenv.local.yaml
 .env
 .env.*
 !.env.example

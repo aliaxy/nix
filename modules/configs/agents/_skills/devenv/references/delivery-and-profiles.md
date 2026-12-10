@@ -68,3 +68,24 @@ in
   };
 }
 ```
+
+## Using Profiles (`devenv [GLOBAL OPTIONS] <COMMAND>`)
+
+`--profile` (`-P`) is a **global option** placed **before** the action subcommand—selecting *which configuration* to load is orthogonal to *what action* to run:
+
+```text
+devenv [--profile <name> ...] <command>
+       ──────────────────────  ─────────
+       which profile(s)        what action
+```
+
+- Repeat `-P` / `--profile` to stack multiple profiles on the fly (e.g., `devenv -P observability -P bench up`), or compose reusable bundles in Nix via `profiles.<name>.extends`.
+- `.envrc` forwards global flags directly (`use devenv --profile <name>`), and gitignored `devenv.local.yaml` can override `devenv.yaml` settings locally alongside `devenv.local.nix`.
+
+| Action Subcommand | What It Does | Typical Profile Pairing |
+| :--- | :--- | :--- |
+| `up` | Start all enabled `services.*` and `processes.*` | `observability` / `full` (adds Prometheus/OTel services) |
+| `shell` | Enter shell with profile packages & env (no background services) | `bench` (adds `k6` CLI without extra services) |
+| `test` | Boot services, run git-hooks + `enterTest`, shut down cleanly | `ci` (strips local tools, sets `CI=true` / `CGO_ENABLED=0`) |
+| `info` | Print evaluated packages, env, services, and tasks without starting anything | Any profile (preview what a profile adds before running it) |
+| `tasks run <t>` / `build` / `eval` | Run DAG tasks, build `outputs.*`, or inspect Nix attributes under that profile | Any profile (e.g., `devenv -P full eval env`) |

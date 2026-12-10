@@ -84,6 +84,8 @@ When using `uv`, setting `uv.enable = true` alone only exports `UV_PROJECT_ENVIR
 }
 ```
 
+> **Zed Python toolchain cache**: Zed persists the last selected Python interpreter per workspace/subpath in its local SQLite DB (`toolchains`) and passes it to `ty`, overriding `VIRTUAL_ENV`. If a repo was opened in Zed before enabling `venv.enable = true`, run `toolchain: select` (or click the status-bar Python version) once to switch to `.devenv/state/venv/bin/python`.
+
 ## Rust (`rust-analyzer`)
 
 `languages.rust.enable = true;` includes `rustc`, `cargo`, `clippy`, `rustfmt`, and `rust-analyzer` in its default `components`.

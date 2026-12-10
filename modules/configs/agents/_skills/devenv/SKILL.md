@@ -17,7 +17,7 @@ Use this skill when building or debugging declarative developer environments wit
 | `devenv.yaml`, `secretspec.toml`, `.envrc`, `devenv.local.nix`, `services.nix` | [core-and-services.md](./references/core-and-services.md) |
 | `processes.nix` (Pingora proxy, ports, ready, watch), `tasks.nix`, `scripts` | [processes-and-tasks.md](./references/processes-and-tasks.md) |
 | `quality.nix` (`files`, `treefmt`, `git-hooks`, `difftastic`, `claude.code`, `devcontainer`, `cachix`) | [quality-and-ai.md](./references/quality-and-ai.md) |
-| `delivery.nix` (`lib.fileset`, Go `vendorHash`, `outputs`, `containers`, `profiles`) | [delivery-and-profiles.md](./references/delivery-and-profiles.md) |
+| `delivery.nix` (`lib.fileset`, Go `vendorHash`, `outputs`, `containers`, `profiles` & `--profile` CLI) | [delivery-and-profiles.md](./references/delivery-and-profiles.md) |
 | Home Manager + `direnv` + Zed integration & `devenv` CLI quick reference | [editor-and-cli.md](./references/editor-and-cli.md) |
 | Per-language LSP + toolchain recipes (Go, TS, Python, Rust, C++, Docker, `nixd`) | [lsp-and-languages.md](./references/lsp-and-languages.md) |
 
@@ -63,7 +63,7 @@ ls "$DEVENV_SRC/src/modules" "$DEVENV_SRC/src/modules/services" "$DEVENV_SRC/src
 - GUI editors (Zed `load_direnv = "direct"` / VS Code direnv extension) invoke `direnv export json`, **not** `devenv hook fish`.
 - In Home Manager, `programs.devenv.enable*Integration` defaults to `config.home.shell.enableShellIntegration` (**`true`**). To route auto-activation through `direnv` without dual activation, explicitly set `enableBashIntegration = false; enableFishIntegration = false; enableNushellIntegration = false; enableZshIntegration = false;` on `programs.devenv`.
 - **Never** run bare `eval "$(devenv direnvrc)"` at the top level of `~/.config/direnv/direnvrc`: `devenv direnvrc` redefines `_nix_direnv_preflight` and `_nix_import_env` with signatures incompatible with `nix-direnv` (`hm-nix-direnv.sh`), breaking `use flake` projects. Wrap it inside a lazy `use_devenv()` function instead (see [editor-and-cli.md](./references/editor-and-cli.md)).
-- After updating `devenv.nix` tools when an editor was launched without `.envrc`, fully quit (`Cmd + Q` on macOS) and relaunch the editor so stale `DEVENV_ROOT` / `PATH` variables are cleared.
+- `.envrc` forwards global flags (`use devenv --profile <name>`) and watches both `devenv.local.nix` and `devenv.local.yaml`; after updating `devenv.nix` tools, fully quit (`Cmd + Q` on macOS) and relaunch Zed (and run `toolchain: select` if a Python venv was enabled after first opening the repo).
 
 ### Dynamic Ports & `process.proxy`
 - Wire `config.processes.<name>.ports.<port>.value` into `env` so apps never hardcode ports when another project occupies defaults (e.g., `5432`, `6379`, `4222`, `8080`).
